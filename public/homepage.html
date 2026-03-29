@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RateVerse - Financial Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="homepage.html" class="logo">RateVerse</a>
+            <ul class="nav-links">
+                <li><a href="homepage.html" class="active">Home</a></li>
+                <li><a href="credit-ratings.html">Credit Ratings</a></li>
+                <li><a href="bond-ratings.html">Bond Ratings</a></li>
+                <li><a href="esg-scores.html">ESG Scores</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="nav-login-btn">Login</a>
+                <a href="registration.html" class="nav-signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Financial Intelligence Made Simple</h1>
+            <p>Access comprehensive credit ratings, bond analysis, and ESG governance scores in one platform</p>
+            <button class="cta-btn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Credit Ratings Section -->
+    <section id="credit" class="section">
+        <div class="container">
+            <h2>Credit Ratings</h2>
+            <p class="section-subtitle">Comprehensive credit assessment for individuals and organizations</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Individual Scores</h3>
+                    <p>Detailed credit scoring based on payment history, debt levels, and financial behavior</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>Corporate Ratings</h3>
+                    <p>Institutional credit analysis for businesses and enterprises worldwide</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Real-Time Updates</h3>
+                    <p>Live credit score monitoring with instant notifications for changes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Directory Section -->
+    <section id="directory" class="section">
+        <div class="container">
+            <h2>Company Directory</h2>
+            <p class="section-subtitle">Search and filter to explore credit ratings and ESG scores</p>
+            
+            <div class="filters-container" style="background: var(--dark-grey); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <input type="text" id="searchInput" placeholder="Search by Name or Ticker..." style="flex: 1; min-width: 200px; padding: 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white;">
+                
+                <select id="ratingFilter" style="padding: 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white;">
+                    <option value="">All Ratings</option>
+                </select>
+                
+                <select id="sectorFilter" style="padding: 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white;">
+                    <option value="">All Sectors</option>
+                </select>
+                
+                <select id="esgLevelFilter" style="padding: 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white;">
+                    <option value="">All ESG Levels</option>
+                </select>
+
+                <select id="agencyFilter" style="padding: 0.8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: white;">
+                    <option value="">All Agencies</option>
+                </select>
+            </div>
+
+            <div id="companiesGrid" class="cards-grid">
+                <!-- Data populated by JS -->
+                <p style="text-align:center; width: 100%; grid-column: 1 / -1; color: var(--lighter-grey);">Loading companies...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bond Ratings Section -->
+    <section id="bonds" class="section dark-bg">
+        <div class="container">
+            <h2>Bond Ratings</h2>
+            <p class="section-subtitle">Investment-grade bond analysis and risk assessment</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Government Bonds</h3>
+                    <p>Sovereign debt ratings and yield analysis for government securities</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Corporate Bonds</h3>
+                    <p>Detailed corporate bond ratings with credit spread analysis</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3>Risk Analytics</h3>
+                    <p>Advanced risk metrics and default probability assessments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESG Scores Section -->
+    <section id="esg" class="section">
+        <div class="container">
+            <h2>ESG & Governance Scores</h2>
+            <p class="section-subtitle">Environmental, Social, and Governance performance metrics</p>
+            <div class="esg-grid">
+                <div class="esg-card">
+                    <div class="esg-header environmental">
+                        <h3>Environmental</h3>
+                    </div>
+                    <div class="esg-content">
+                        <ul>
+                            <li>Carbon footprint analysis</li>
+                            <li>Renewable energy adoption</li>
+                            <li>Climate risk assessment</li>
+                            <li>Resource efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="esg-card">
+                    <div class="esg-header social">
+                        <h3>Social</h3>
+                    </div>
+                    <div class="esg-content">
+                        <ul>
+                            <li>Labor practices</li>
+                            <li>Community engagement</li>
+                            <li>Health & safety standards</li>
+                            <li>Diversity & inclusion</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="esg-card">
+                    <div class="esg-header governance">
+                        <h3>Governance</h3>
+                    </div>
+                    <div class="esg-content">
+                        <ul>
+                            <li>Board composition</li>
+                            <li>Executive compensation</li>
+                            <li>Compliance records</li>
+                            <li>Shareholder rights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section dark-bg">
+        <div class="container">
+            <h2>Why Choose RateVerse?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>✓ Accurate Data</h4>
+                    <p>Real-time financial data from trusted sources</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ Easy Integration</h4>
+                    <p>Seamless API access for your applications</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ Expert Analysis</h4>
+                    <p>Insights from financial market experts</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ 24/7 Support</h4>
+                    <p>Dedicated support team always available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>About RateVerse</h5>
+                    <p>Your trusted platform for financial ratings and ESG analysis</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#credit">Credit Ratings</a></li>
+                        <li><a href="#bonds">Bond Ratings</a></li>
+                        <li><a href="#esg">ESG Scores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <p>Email: info@rateverse.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RateVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const grid = document.getElementById('companiesGrid');
+            const searchInput = document.getElementById('searchInput');
+            const ratingFilter = document.getElementById('ratingFilter');
+            const sectorFilter = document.getElementById('sectorFilter');
+            const esgLevelFilter = document.getElementById('esgLevelFilter');
+            const agencyFilter = document.getElementById('agencyFilter');
+
+            let allCompanies = [];
+
+            try {
+                const res = await fetch('/api/companies');
+                allCompanies = await res.json();
+                populateFilters(allCompanies);
+                renderCompanies(allCompanies.slice(0, 50)); // Render first 50 initially to not freeze browser, filter renders all matches
+            } catch (err) {
+                console.error('Failed to load companies:', err);
+                grid.innerHTML = '<p style="text-align:center; width: 100%; grid-column: 1 / -1; color: var(--accent-green);">Data will appear here after import.</p>';
+            }
+
+            function populateFilters(comps) {
+                const ratings = new Set();
+                const sectors = new Set();
+                const esgLevels = new Set();
+                const agencies = new Set();
+
+                comps.forEach(c => {
+                    if(c.credit_rating) ratings.add(c.credit_rating);
+                    if(c.sector) sectors.add(c.sector);
+                    if(c.esg_level) esgLevels.add(c.esg_level);
+                    if(c.rating_agency) agencies.add(c.rating_agency);
+                });
+
+                const addOptions = (select, set) => {
+                    Array.from(set).sort().forEach(val => {
+                        const opt = document.createElement('option');
+                        opt.value = val;
+                        opt.textContent = val;
+                        select.appendChild(opt);
+                    });
+                };
+
+                addOptions(ratingFilter, ratings);
+                addOptions(sectorFilter, sectors);
+                addOptions(esgLevelFilter, esgLevels);
+                addOptions(agencyFilter, agencies);
+            }
+
+            function getRatingColor(rating) {
+                if (!rating) return 'gray';
+                const r = rating.toUpperCase();
+                if (r.startsWith('AAA') || r.startsWith('AA') && r !== 'A-') return 'rating-green';
+                if (r.startsWith('A') || r.startsWith('BBB')) return 'rating-yellow';
+                return 'rating-red';
+            }
+
+            function renderCompanies(comps) {
+                grid.innerHTML = '';
+                if(comps.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center; width: 100%; grid-column: 1 / -1; color: var(--lighter-grey);">No matches found.</p>';
+                    return;
+                }
+                comps.forEach(c => {
+                    const card = document.createElement('a');
+                    card.href = 'company.html?symbol=' + c.symbol;
+                    card.className = 'card company-card';
+                    card.style.textDecoration = 'none';
+                    card.style.display = 'block';
+
+                    const ratingClass = getRatingColor(c.credit_rating);
+
+                    card.innerHTML = `
+                        <h3 style="color:var(--white); margin-bottom: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${c.name || 'Unknown'} <span style="font-size: 0.9em; color: var(--accent-green);">(${c.symbol})</span></h3>
+                        <p style="color:var(--lighter-grey); font-size:0.9rem; margin-bottom: 0.5rem;"><strong>Sector:</strong> ${c.sector || 'N/A'}</p>
+                        <p style="color:var(--lighter-grey); font-size:0.9rem; margin-bottom: 0.5rem;">
+                            <strong>Credit Rating:</strong> 
+                            <span class="${ratingClass}" style="color:var(--white); padding: 2px 6px; border-radius: 4px; font-weight:bold;">${c.credit_rating || 'N/A'}</span>
+                        </p>
+                        <p style="color:var(--lighter-grey); font-size:0.9rem;"><strong>ESG Score:</strong> ${c.esg_score || 'N/A'}</p>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+
+            function filterData() {
+                const search = searchInput.value.toLowerCase();
+                const rat = ratingFilter.value;
+                const sec = sectorFilter.value;
+                const esg = esgLevelFilter.value;
+                const ag = agencyFilter.value;
+
+                const filtered = allCompanies.filter(c => {
+                    const matchSearch = (c.name && c.name.toLowerCase().includes(search)) || (c.symbol && c.symbol.toLowerCase().includes(search));
+                    const matchRat = rat ? c.credit_rating === rat : true;
+                    const matchSec = sec ? c.sector === sec : true;
+                    const matchEsg = esg ? c.esg_level === esg : true;
+                    const matchAg = ag ? c.rating_agency === ag : true;
+                    return matchSearch && matchRat && matchSec && matchEsg && matchAg;
+                });
+
+                renderCompanies(filtered.slice(0, 100)); // limit to 100 max to prevent lag
+            }
+
+            if(searchInput) {
+                searchInput.addEventListener('input', filterData);
+                ratingFilter.addEventListener('change', filterData);
+                sectorFilter.addEventListener('change', filterData);
+                esgLevelFilter.addEventListener('change', filterData);
+                agencyFilter.addEventListener('change', filterData);
+            }
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Ratings - RateVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="homepage.html" class="logo">RateVerse</a>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="credit-ratings.html" class="active">Credit Ratings</a></li>
+                <li><a href="bond-ratings.html">Bond Ratings</a></li>
+                <li><a href="esg-scores.html">ESG Scores</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="nav-login-btn">Login</a>
+                <a href="registration.html" class="nav-signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Credit Ratings</h1>
+            <p>Comprehensive credit assessment and analysis for individuals and organizations worldwide</p>
+        </div>
+    </section>
+
+    <!-- Credit Ratings Overview -->
+    <section class="section">
+        <div class="container">
+            <h2>Understanding Credit Ratings</h2>
+            <p class="section-subtitle">Learn how credit ratings work and what they mean for your financial profile</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Individual Credit Scores</h3>
+                    <p>Get detailed insights into your personal credit score, including factors that impact your rating
+                        and tips to improve it.</p>
+                    <ul>
+                        <li>Payment history analysis</li>
+                        <li>Debt-to-income ratio</li>
+                        <li>Credit utilization</li>
+                        <li>Historical trends</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Corporate Credit Ratings</h3>
+                    <p>Institutional credit analysis for businesses and enterprises with comprehensive risk assessment.
+                    </p>
+                    <ul>
+                        <li>Financial stability</li>
+                        <li>Liquidity analysis</li>
+                        <li>Industry benchmarking</li>
+                        <li>Risk scoring</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Rating Scales</h3>
+                    <p>Understand the standardized rating scales used across the financial industry.</p>
+                    <ul>
+                        <li>AAA - Excellent</li>
+                        <li>AA - Good</li>
+                        <li>A - Fair</li>
+                        <li>BBB - Average</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Factors -->
+    <section class="section dark-bg">
+        <div class="container">
+            <h2>What Affects Your Credit Rating?</h2>
+            <div class="factors-grid">
+                <div class="factor-item">
+                    <div class="factor-number">35%</div>
+                    <h4>Payment History</h4>
+                    <p>Your track record of paying bills on time</p>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-number">30%</div>
+                    <h4>Credit Utilization</h4>
+                    <p>How much of your available credit you use</p>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-number">15%</div>
+                    <h4>Credit History</h4>
+                    <p>Length and age of your credit accounts</p>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-number">10%</div>
+                    <h4>Credit Mix</h4>
+                    <p>Variety of credit types in your portfolio</p>
+                </div>
+                <div class="factor-item">
+                    <div class="factor-number">10%</div>
+                    <h4>New Inquiries</h4>
+                    <p>Recent applications for credit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Improve -->
+    <section class="section">
+        <div class="container">
+            <h2>How to Improve Your Credit Rating</h2>
+            <div class="improvement-cards">
+                <div class="improvement-card">
+                    <div class="step-number">1</div>
+                    <h3>Pay On Time</h3>
+                    <p>Set up automatic payments or reminders to ensure you never miss a payment deadline.</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="step-number">2</div>
+                    <h3>Reduce Debt</h3>
+                    <p>Pay down existing balances to lower your credit utilization ratio below 30%.</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="step-number">3</div>
+                    <h3>Diversify Credit</h3>
+                    <p>Build a healthy mix of credit types including installment loans and credit cards.</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="step-number">4</div>
+                    <h3>Monitor Regularly</h3>
+                    <p>Check your credit report monthly to catch errors and track your progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Companies by Credit Rating -->
+    <section class="section">
+        <div class="container">
+            <h2>Top Companies by Credit Rating</h2>
+            <p class="section-subtitle">Leading corporations with excellent credit ratings</p>
+            <div class="companies-grid" id="ratingsGrid">
+                <p>Loading top companies...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-Time Monitoring -->
+    <section class="section dark-bg">
+        <div class="container">
+            <h2>Real-Time Credit Monitoring</h2>
+            <p class="section-subtitle">Track your credit score changes and receive instant alerts</p>
+            <div class="monitoring-features">
+                <div class="feature-box">
+                    <span class="feature-icon">📊</span>
+                    <h3>Live Updates</h3>
+                    <p>Get real-time notifications when your credit score changes</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">🔍</span>
+                    <h3>Fraud Detection</h3>
+                    <p>Automatic alerts for suspicious account activities</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">📈</span>
+                    <h3>Progress Tracking</h3>
+                    <p>Visualize your credit improvement over time</p>
+                </div>
+                <div class="feature-box">
+                    <span class="feature-icon">💡</span>
+                    <h3>Personalized Tips</h3>
+                    <p>AI-powered recommendations to boost your score</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container cta-section">
+            <h2>Check Your Credit Rating Today</h2>
+            <p>Start monitoring your credit score and get personalized recommendations to improve it.</p>
+            <a href="login.html" class="cta-btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>About RateVerse</h5>
+                    <p>Your trusted platform for financial ratings and ESG analysis</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="credit-ratings.html">Credit Ratings</a></li>
+                        <li><a href="bond-ratings.html">Bond Ratings</a></li>
+                        <li><a href="esg-scores.html">ESG Scores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <p>Email: info@rateverse.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RateVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Highlight active nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+
+        // Fetch ratings dynamically
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/ratings')
+                .then(response => response.json())
+                .then(data => {
+                    const grid = document.getElementById('ratingsGrid');
+                    grid.innerHTML = ''; // clear loading text
+
+                    if (data.length === 0) {
+                        grid.innerHTML = '<p>No ratings available.</p>';
+                        return;
+                    }
+
+                    data.forEach(rating => {
+                        const starsHTML = Array(10).fill('').map((_, i) =>
+                            `<span class="star ${i < rating.rating_score ? 'filled' : ''}">★</span>`
+                        ).join('');
+
+                        const card = document.createElement('div');
+                        card.className = 'company-card';
+                        card.style.cursor = 'pointer';
+                        card.onclick = () => window.location.href = `company.html?symbol=${rating.symbol}`;
+                        card.innerHTML = `
+                            <div class="company-header">
+                                <div class="company-info">
+                                    <div class="company-name">${rating.company_name} <span style="font-size:0.8rem; color:var(--accent-green)">${rating.symbol}</span></div>
+                                    <div class="company-industry">${rating.industry}</div>
+                                </div>
+                            </div>
+                            <div class="company-rating">
+                                <div class="rating-label">${rating.rating_type}</div>
+                                <div class="star-rating">
+                                    <div class="stars">${starsHTML}</div>
+                                    <span class="rating-number">${rating.rating_value} (${rating.rating_score}/10)</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--lighter-grey); margin-top: 1rem; font-size: 0.9rem;">${rating.description}</p>
+                        `;
+                        grid.appendChild(card);
+                    });
+                })
+                .catch(err => {
+                    console.error('Error fetching ratings:', err);
+                    document.getElementById('ratingsGrid').innerHTML = '<p>Error loading ratings.</p>';
+                });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

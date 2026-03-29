@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RateVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="homepage.html" class="logo">RateVerse</a>
+        </div>
+    </nav>
+
+    <!-- Registration Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join RateVerse to access financial intelligence</p>
+            </div>
+
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input id="fullname" name="fullname" type="text" autocomplete="name" required placeholder="John Doe"
+                        class="form-input">
+                    <div id="nameError" class="error-message" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required
+                        placeholder="you@example.com" class="form-input">
+                    <div id="emailError" class="error-message" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password" autocomplete="new-password" required
+                            minlength="8" placeholder="At least 8 characters" class="form-input">
+                        <button type="button" class="pw-toggle" id="togglePwd" aria-pressed="false"
+                            aria-label="Show password">
+                            <span class="toggle-icon">👁️</span>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-meter">
+                            <div class="strength-meter-fill" id="strengthMeter"></div>
+                        </div>
+                        <span id="strengthText" class="strength-text"></span>
+                    </div>
+                    <div id="passwordError" class="error-message" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password"
+                        required placeholder="Re-enter your password" class="form-input">
+                    <div id="confirmError" class="error-message" aria-live="polite"></div>
+                </div>
+
+                <label class="checkbox-label">
+                    <input id="terms" name="terms" type="checkbox" required>
+                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+                <div id="termsError" class="error-message" aria-live="polite"></div>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                </div>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <a href="homepage.html" class="btn-secondary">Continue as Guest</a>
+        </div>
+
+        <div class="auth-info">
+            <h3>What you'll get:</h3>
+            <ul>
+                <li>✓ Access to credit ratings data</li>
+                <li>✓ Bond ratings and analysis</li>
+                <li>✓ ESG governance scores</li>
+                <li>✓ Personalized portfolio tracking</li>
+                <li>✓ Real-time alerts</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="liveRegion" aria-live="polite" class="visually-hidden"></div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const nameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirm-password');
+        const termsInput = document.getElementById('terms');
+        const toggleBtn = document.getElementById('togglePwd');
+
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmError = document.getElementById('confirmError');
+        const termsError = document.getElementById('termsError');
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthText = document.getElementById('strengthText');
+
+        // Password strength indicator
+        passwordInput.addEventListener('input', function () {
+            const strength = calculatePasswordStrength(this.value);
+            strengthMeter.className = 'strength-meter-fill strength-' + strength.level;
+            strengthText.textContent = strength.text;
+            strengthText.className = 'strength-text strength-' + strength.level;
+        });
+
+        function calculatePasswordStrength(password) {
+            let strength = { level: 'weak', text: 'Weak' };
+
+            if (password.length >= 8) {
+                let score = 0;
+                if (/[a-z]/.test(password)) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/[0-9]/.test(password)) score++;
+                if (/[^a-zA-Z0-9]/.test(password)) score++;
+
+                if (score <= 1) {
+                    strength = { level: 'weak', text: 'Weak' };
+                } else if (score === 2) {
+                    strength = { level: 'fair', text: 'Fair' };
+                } else if (score === 3) {
+                    strength = { level: 'good', text: 'Good' };
+                } else {
+                    strength = { level: 'strong', text: 'Strong' };
+                }
+            }
+
+            return strength;
+        }
+
+        // Password toggle
+        toggleBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.setAttribute('aria-pressed', !isPassword);
+            toggleBtn.innerHTML = isPassword ? '🙈' : '👁️';
+        });
+
+        // Form validation
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // Name validation
+            if (!nameInput.value.trim()) {
+                nameError.textContent = 'Full name is required';
+                isValid = false;
+            } else if (nameInput.value.trim().length < 2) {
+                nameError.textContent = 'Please enter a valid name';
+                isValid = false;
+            } else {
+                nameError.textContent = '';
+            }
+
+            // Email validation
+            if (!emailInput.value) {
+                emailError.textContent = 'Email is required';
+                isValid = false;
+            } else if (!emailInput.validity.valid) {
+                emailError.textContent = 'Please enter a valid email';
+                isValid = false;
+            } else {
+                emailError.textContent = '';
+            }
+
+            // Password validation
+            if (!passwordInput.value) {
+                passwordError.textContent = 'Password is required';
+                isValid = false;
+            } else if (passwordInput.value.length < 8) {
+                passwordError.textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            } else {
+                passwordError.textContent = '';
+            }
+
+            // Confirm password validation
+            if (!confirmInput.value) {
+                confirmError.textContent = 'Please confirm your password';
+                isValid = false;
+            } else if (passwordInput.value !== confirmInput.value) {
+                confirmError.textContent = 'Passwords do not match';
+                isValid = false;
+            } else {
+                confirmError.textContent = '';
+            }
+
+            // Terms validation
+            if (!termsInput.checked) {
+                termsError.textContent = 'You must agree to the Terms of Service';
+                isValid = false;
+            } else {
+                termsError.textContent = '';
+            }
+
+            if (isValid) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Creating Account...';
+
+                fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fullname: nameInput.value.trim(),
+                        email: emailInput.value,
+                        password: passwordInput.value
+                    })
+                })
+                    .then(response => response.json().then(data => ({ status: response.status, body: data })))
+                    .then(({ status, body }) => {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                        if (status === 201) {
+                            alert('Account created successfully! Please log in.');
+                            window.location.href = 'login.html';
+                        } else {
+                            document.getElementById('liveRegion').textContent = body.error || 'Registration failed';
+                            document.getElementById('liveRegion').classList.remove('visually-hidden');
+                            alert(body.error || 'Registration failed');
+                        }
+                    })
+                    .catch(err => {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                        alert('Error connecting to server.');
+                        console.error('Registration error:', err);
+                    });
+            }
+        });
+
+        // Clear error messages on input
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.trim().length >= 2) nameError.textContent = '';
+        });
+        emailInput.addEventListener('input', () => {
+            if (emailInput.validity.valid) emailError.textContent = '';
+        });
+        confirmInput.addEventListener('input', () => {
+            if (passwordInput.value === confirmInput.value) confirmError.textContent = '';
+        });
+    </script>
+</body>
+
+</html>

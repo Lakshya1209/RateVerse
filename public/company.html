@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - RateVerse</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the IMDb-like company profile */
+        .profile-hero {
+            background-color: var(--dark-grey);
+            padding: 4rem 0;
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .profile-title h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .profile-title .symbol {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            margin-left: 1rem;
+            vertical-align: middle;
+        }
+
+        .profile-title p {
+            font-size: 1.2rem;
+            color: var(--lighter-grey);
+        }
+
+        .main-score {
+            text-align: right;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 250px;
+        }
+
+        .main-score span {
+            display: block;
+            font-size: 1rem;
+            color: var(--lighter-grey);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-score .rating-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .profile-content {
+            padding: 4rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-box {
+            background-color: var(--dark-grey);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Data rows */
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: var(--lighter-grey);
+            font-weight: 500;
+        }
+
+        .data-value {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .esg-grade {
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+        .rating-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .chart-container {
+            margin-top: 2rem;
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="homepage.html" class="logo">RateVerse</a>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="bond-ratings.html">Bond Ratings</a></li>
+                <li><a href="esg-scores.html">ESG Scores</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content injected via JS -->
+    <main id="profileContainer">
+        <div class="container" style="padding: 10rem 0; text-align: center;">
+            <h2>Loading Profile...</h2>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 RateVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const symbol = urlParams.get('symbol');
+
+            if (!symbol) {
+                document.getElementById('profileContainer').innerHTML = `
+                    <div class="container" style="padding: 10rem 0; text-align: center;">
+                        <h2>Company Not Found</h2>
+                        <a href="homepage.html" class="back-link">Return Home</a>
+                    </div>
+                `;
+                return;
+            }
+
+            fetch(`/api/company/${symbol}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Company not found');
+                    return res.json();
+                })
+                .then(data => {
+                    renderProfile(data);
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('profileContainer').innerHTML = `
+                        <div class="container" style="padding: 10rem 0; text-align: center;">
+                            <h2>Error loading company data</h2>
+                            <p>${symbol} might not exist in our database.</p>
+                            <br>
+                            <a href="bond-ratings.html" class="back-link">&larr; Back to Ratings</a>
+                        </div>
+                    `;
+                });
+        });
+
+        function renderProfile(data) {
+            function getRatingColor(rating) {
+                if (!rating) return 'rating-none';
+                const r = rating.toUpperCase();
+                if (r.startsWith('AAA') || r.startsWith('AA') && r !== 'A-') return 'rating-green';
+                if (r.startsWith('A') || r.startsWith('BBB')) return 'rating-yellow';
+                return 'rating-red';
+            }
+
+            const isEsg = !!data.esg;
+            const isCorp = !!data.corporate;
+
+            // Determine primary rating to display in header
+            let mainScoreLabel = 'Bond Rating';
+            let mainScoreValue = 'N/A';
+            let mainScoreClass = 'rating-none';
+
+            if (isCorp && data.corporate.rating) {
+                mainScoreValue = data.corporate.rating;
+                mainScoreClass = getRatingColor(mainScoreValue);
+            } else if (isEsg && data.esg.total_grade) {
+                mainScoreLabel = 'Overall ESG Grade';
+                mainScoreValue = data.esg.total_grade;
+                mainScoreClass = getRatingColor(mainScoreValue);
+            }
+
+            // Build Advanced Financials HTML
+            let financialsHtml = '';
+            let financialMetricsData = [];
+            let financialMetricsLabels = [];
+            
+            if (isCorp) {
+                const fData = data.corporate;
+                const metrics = [
+                    { label: 'Current Ratio', val: fData.currentratio },
+                    { label: 'Quick Ratio', val: fData.quickratio },
+                    { label: 'Asset Turnover', val: fData.assetturnover },
+                    { label: 'Gross Profit Margin', val: fData.grossprofitmargin },
+                    { label: 'Operating Profit Margin', val: fData.operatingprofitmargin },
+                    { label: 'Net Profit Margin', val: fData.netprofitmargin },
+                    { label: 'Return on Assets', val: fData.returnonassets },
+                    { label: 'Return on Equity', val: fData.returnonequity },
+                    { label: 'Debt to Equity Ratio', val: fData.debtequityratio }
+                ];
+
+                const validMetrics = metrics.filter(m => m.val !== null && m.val !== undefined && typeof m.val === 'number' && !isNaN(m.val));
+
+                validMetrics.forEach(m => {
+                    financialMetricsLabels.push(m.label);
+                    financialMetricsData.push(m.val);
+                });
+
+                if (validMetrics.length > 0) {
+                    financialsHtml = `
+                    <div class="section-box" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2rem;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <h3>📈 Advanced Financial Ratios</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                                ${validMetrics.map(m => `
+                                    <div style="background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                        <div style="color: var(--lighter-grey); font-size: 0.9rem; margin-bottom: 0.5rem;">${m.label}</div>
+                                        <div style="font-size: 1.3rem; font-weight: 600; color: var(--white);">${m.val.toFixed(4)}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <div class="chart-container" style="height: 400px;">
+                                <canvas id="financialChart"></canvas>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+            }
+
+            // Build Profile HTML
+            const html = `
+                <section class="profile-hero">
+                    <div class="container">
+                        <a href="bond-ratings.html" class="back-link">&larr; Back to Directory</a>
+                        <div class="profile-header">
+                            <div class="profile-title">
+                                <h1>${data.name} <span class="symbol">${data.symbol}</span></h1>
+                                ${isEsg && data.esg.industry ? `<p style="margin-top:0.5rem;">${data.esg.industry} ${data.esg.exchange ? ` | ${data.esg.exchange}` : ''}</p>` : ''}
+                                ${isEsg && data.esg.weburl ? `<a href="${data.esg.weburl}" target="_blank" style="color: var(--accent-green); text-decoration: none; display: inline-block; margin-top: 0.5rem;">Visit Website &nearr;</a>` : ''}
+                            </div>
+                            <div class="main-score">
+                                <span>${mainScoreLabel}</span>
+                                <div class="rating-badge ${mainScoreClass}" style="margin-top:0.5rem;">${mainScoreValue}</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="container">
+                    <div class="profile-content">
+                        <!-- Corporate Ratings Box -->
+                        ${isCorp ? `
+                        <div class="section-box">
+                            <h3>💳 Corporate Bond Details</h3>
+                            <div class="data-row">
+                                <span class="data-label">Bond Rating</span>
+                                <span class="data-value rating-badge ${getRatingColor(data.corporate.rating)}" style="font-size: 1rem;">${data.corporate.rating}</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Rating Agency</span>
+                                <span class="data-value">${data.corporate.rating_agency}</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Sector</span>
+                                <span class="data-value">${data.corporate.sector || 'N/A'}</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Last Rated</span>
+                                <span class="data-value">${data.corporate.date}</span>
+                            </div>
+                        </div>
+                        ` : `
+                        <div class="section-box">
+                            <h3>💳 Corporate Bond Details</h3>
+                            <p style="color: var(--lighter-grey);">No corporate rating data currently available for ${data.symbol}.</p>
+                        </div>
+                        `}
+
+                        <!-- ESG Ratings Box -->
+                        ${isEsg ? `
+                        <div class="section-box">
+                            <h3>🌍 ESG Breakdown</h3>
+                            <div class="data-row">
+                                <span class="data-label">Overall Score</span>
+                                <span class="data-value">${data.esg.total_score} / 1000</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Environmental Grade (E)</span>
+                                <span class="esg-grade">${data.esg.environment_grade} <span style="font-size: 0.9rem; font-weight: normal; color: var(--lighter-grey);">(${data.esg.environment_level})</span></span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Social Grade (S)</span>
+                                <span class="esg-grade">${data.esg.social_grade} <span style="font-size: 0.9rem; font-weight: normal; color: var(--lighter-grey);">(${data.esg.social_level})</span></span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Governance Grade (G)</span>
+                                <span class="esg-grade">${data.esg.governance_grade} <span style="font-size: 0.9rem; font-weight: normal; color: var(--lighter-grey);">(${data.esg.governance_level})</span></span>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="esgChart"></canvas>
+                            </div>
+                        </div>
+                        ` : `
+                        <div class="section-box">
+                            <h3>🌍 ESG Breakdown</h3>
+                            <p style="color: var(--lighter-grey);">No ESG data currently available for ${data.symbol}.</p>
+                        </div>
+                        `}
+                        
+                        ${financialsHtml}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('profileContainer').innerHTML = html;
+
+            // Render Charts after HTML injection
+            Chart.defaults.color = '#9a9a9a';
+            Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+
+            if (isEsg && data.esg.environment_score !== null) {
+                const ctxEsg = document.getElementById('esgChart').getContext('2d');
+                new Chart(ctxEsg, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Environment', 'Social', 'Governance'],
+                        datasets: [{
+                            label: 'ESG Scores',
+                            data: [data.esg.environment_score, data.esg.social_score, data.esg.governance_score],
+                            backgroundColor: [
+                                'rgba(0, 208, 132, 0.6)',
+                                'rgba(0, 102, 255, 0.6)',
+                                'rgba(255, 107, 53, 0.6)'
+                            ],
+                            borderColor: [
+                                'rgba(0, 208, 132, 1)',
+                                'rgba(0, 102, 255, 1)',
+                                'rgba(255, 107, 53, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(255,255,255,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (isCorp && financialMetricsData.length > 0) {
+                const ctxFin = document.getElementById('financialChart').getContext('2d');
+                new Chart(ctxFin, {
+                    type: 'radar',
+                    data: {
+                        labels: financialMetricsLabels,
+                        datasets: [{
+                            label: 'Company Financial Metrics',
+                            data: financialMetricsData,
+                            backgroundColor: 'rgba(0, 208, 132, 0.2)',
+                            borderColor: 'rgba(0, 208, 132, 1)',
+                            pointBackgroundColor: 'rgba(0, 208, 132, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(0, 208, 132, 1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                pointLabels: {
+                                    color: '#9a9a9a',
+                                    font: { size: 10 }
+                                },
+                                ticks: {
+                                    display: false // Hide ticks for cleaner look as they vary widely
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+        }
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

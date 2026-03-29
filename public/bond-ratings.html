@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bond Ratings - RateVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="homepage.html" class="logo">RateVerse</a>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="credit-ratings.html">Credit Ratings</a></li>
+                <li><a href="bond-ratings.html" class="active">Bond Ratings</a></li>
+                <li><a href="esg-scores.html">ESG Scores</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="nav-login-btn">Login</a>
+                <a href="registration.html" class="nav-signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Bond Ratings</h1>
+            <p>Investment-grade bond analysis and comprehensive risk assessment for fixed income investors</p>
+        </div>
+    </section>
+
+    <!-- Bond Types Overview -->
+    <section class="section">
+        <div class="container">
+            <h2>Types of Bonds</h2>
+            <p class="section-subtitle">Explore different bond categories and their characteristics</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Government Bonds</h3>
+                    <p>Sovereign debt securities issued by governments with varying maturity and yield profiles.</p>
+                    <ul>
+                        <li>Treasury bonds</li>
+                        <li>Yield analysis</li>
+                        <li>Sovereign ratings</li>
+                        <li>Maturity tracking</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Corporate Bonds</h3>
+                    <p>Debt securities issued by corporations for capital raising and expansion activities.</p>
+                    <ul>
+                        <li>Credit quality</li>
+                        <li>Coupon rates</li>
+                        <li>Default risk</li>
+                        <li>Sector analysis</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Municipal Bonds</h3>
+                    <p>Bonds issued by states, cities, and other local authorities for infrastructure projects.</p>
+                    <ul>
+                        <li>Tax benefits</li>
+                        <li>Revenue bonds</li>
+                        <li>General obligations</li>
+                        <li>Yield comparisons</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Scale -->
+    <section class="section dark-bg">
+        <div class="container">
+            <h2>Bond Rating Scale</h2>
+            <p class="section-subtitle">Understanding investment grades and risk levels</p>
+
+            <div class="rating-scale">
+                <div class="rating-item investment-grade">
+                    <div class="rating-letter">AAA</div>
+                    <h4>Highest Quality</h4>
+                    <p>Minimal credit risk, extremely stable</p>
+                </div>
+                <div class="rating-item investment-grade">
+                    <div class="rating-letter">AA</div>
+                    <h4>High Quality</h4>
+                    <p>Very low credit risk, very stable</p>
+                </div>
+                <div class="rating-item investment-grade">
+                    <div class="rating-letter">A</div>
+                    <h4>Upper Medium</h4>
+                    <p>Low credit risk, generally stable</p>
+                </div>
+                <div class="rating-item investment-grade">
+                    <div class="rating-letter">BBB</div>
+                    <h4>Medium Grade</h4>
+                    <p>Moderate credit risk, stable</p>
+                </div>
+                <div class="rating-item speculative">
+                    <div class="rating-letter">BB</div>
+                    <h4>Speculative</h4>
+                    <p>Significant credit risk</p>
+                </div>
+                <div class="rating-item speculative">
+                    <div class="rating-letter">B</div>
+                    <h4>Highly Speculative</h4>
+                    <p>High credit risk</p>
+                </div>
+                <div class="rating-item speculative">
+                    <div class="rating-letter">CCC</div>
+                    <h4>Very Speculative</h4>
+                    <p>Very high credit risk</p>
+                </div>
+                <div class="rating-item speculative">
+                    <div class="rating-letter">D</div>
+                    <h4>In Default</h4>
+                    <p>In default or near default</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Companies by Bond Rating -->
+    <section class="section">
+        <div class="container">
+            <h2>Top Companies by Bond Rating</h2>
+            <p class="section-subtitle">Leading corporations with excellent bond ratings</p>
+            <div class="companies-grid" id="ratingsGrid">
+                <p>Loading bond ratings...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Ratings (CSV Data) -->
+    <section class="section">
+        <div class="container">
+            <h2>Corporate Bond Ratings (Data Import)</h2>
+            <p class="section-subtitle">Real-world corporate ratings from our database</p>
+            <div class="companies-grid" id="csvRatingsGrid">
+                <p>Loading corporate ratings...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Management -->
+    <section class="section dark-bg">
+        <div class="container">
+            <h2>Bond Portfolio Management</h2>
+            <p class="section-subtitle">Manage and monitor your fixed income investments</p>
+
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>✓ Portfolio Tracking</h4>
+                    <p>Monitor all your bond holdings in one comprehensive dashboard</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ Risk Assessment</h4>
+                    <p>Understand your portfolio's credit and interest rate risk exposure</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ Performance Analytics</h4>
+                    <p>Track returns and compare against relevant benchmarks</p>
+                </div>
+                <div class="feature">
+                    <h4>✓ Rebalancing Recommendations</h4>
+                    <p>Get AI-powered suggestions for portfolio optimization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container cta-section">
+            <h2>Start Analyzing Bonds Today</h2>
+            <p>Access comprehensive bond ratings and analysis tools to make informed investment decisions.</p>
+            <a href="login.html" class="cta-btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>About RateVerse</h5>
+                    <p>Your trusted platform for financial ratings and ESG analysis</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="credit-ratings.html">Credit Ratings</a></li>
+                        <li><a href="bond-ratings.html">Bond Ratings</a></li>
+                        <li><a href="esg-scores.html">ESG Scores</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <p>Email: info@rateverse.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RateVerse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Highlight active nav link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            if (link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+
+        // Fetch ratings dynamically
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/ratings')
+                .then(response => response.json())
+                .then(data => {
+                    const grid = document.getElementById('ratingsGrid');
+                    grid.innerHTML = ''; // clear loading text
+
+                    if (data.length === 0) {
+                        grid.innerHTML = '<p>No ratings available.</p>';
+                        return;
+                    }
+
+                    data.forEach(rating => {
+                        const starsHTML = Array(10).fill('').map((_, i) =>
+                            `<span class="star ${i < rating.rating_score ? 'filled' : ''}">★</span>`
+                        ).join('');
+
+                        const card = document.createElement('div');
+                        card.className = 'company-card';
+                        card.style.cursor = 'pointer';
+                        card.onclick = () => window.location.href = `company.html?symbol=${rating.symbol}`;
+                        card.innerHTML = `
+                            <div class="company-header">
+                                <div class="company-info">
+                                    <div class="company-name">${rating.company_name} <span style="font-size:0.8rem; color:var(--accent-green)">${rating.symbol}</span></div>
+                                    <div class="company-industry">${rating.industry}</div>
+                                </div>
+                            </div>
+                            <div class="company-rating">
+                                <div class="rating-label">${rating.rating_type}</div>
+                                <div class="star-rating">
+                                    <div class="stars">${starsHTML}</div>
+                                    <span class="rating-number">${rating.rating_value} (${rating.rating_score}/10)</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--lighter-grey); margin-top: 1rem; font-size: 0.9rem;">${rating.description}</p>
+                        `;
+                        grid.appendChild(card);
+                    });
+                })
+                .catch(err => {
+                    console.error('Error fetching ratings', err);
+                    document.getElementById('ratingsGrid').innerHTML = '<p>Failed to load ratings. Please try again later.</p>';
+                });
+
+            // Fetch Corporate CSV Ratings dynamically
+            fetch('/api/corporate-ratings')
+                .then(response => response.json())
+                .then(data => {
+                    const grid = document.getElementById('csvRatingsGrid');
+                    grid.innerHTML = '';
+
+                    if (data.length === 0) {
+                        grid.innerHTML = '<p>No ratings available.</p>';
+                        return;
+                    }
+
+                    // Display top 12 for performance/UI reasons
+                    data.slice(0, 12).forEach(rating => {
+                        const card = document.createElement('div');
+                        card.className = 'company-card';
+                        card.style.cursor = 'pointer';
+                        card.onclick = () => window.location.href = `company.html?symbol=${rating.symbol}`;
+                        card.innerHTML = `
+                            <div class="company-header">
+                                <div class="company-info">
+                                    <div class="company-name">${rating.name}</div>
+                                    <div class="company-industry">${rating.sector || 'N/A'}</div>
+                                </div>
+                            </div>
+                            <div class="company-rating">
+                                <div class="rating-label">Rating Agency: ${rating.rating_agency}</div>
+                                <div class="star-rating">
+                                    <span class="rating-number" style="font-size: 1.5rem; color: var(--accent-green);">${rating.rating}</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--lighter-grey); margin-top: 1rem; font-size: 0.9rem;">Symbol: ${rating.symbol} | Date: ${rating.date}</p>
+                        `;
+                        grid.appendChild(card);
+                    });
+                })
+                .catch(err => {
+                    console.error('Error fetching corporate ratings', err);
+                    document.getElementById('csvRatingsGrid').innerHTML = '<p>Failed to load corporate ratings. Please try again later.</p>';
+                });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
